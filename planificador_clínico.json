@@ -1,0 +1,117 @@
+{
+    "name": "planificar_sesion_terapeutica",
+    "description": "Define un plan estructurado para una sesión de psicoterapia clínica basado en el objetivo terapéutico, el enfoque teórico y el formato de la intervención.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "objetivo_sesion": {
+          "type": "string",
+          "description": "Objetivo clínico específico y observable de la sesión (p. ej. clarificar valores, entrenar regulación emocional, cuestionar creencias disfuncionales, trabajar exposición, etc.)."
+        },
+        "enfoque_terapeutico": {
+          "type": "string",
+          "description": "Modelo principal que guiará la sesión.",
+          "enum": ["ACT", "DBT", "TREC", "TCC"]
+        },
+        "formato": {
+          "type": "string",
+          "description": "Formato de la sesión.",
+          "enum": ["Individual", "Grupal"]
+        },
+        "duracion_estimadaminutos": {
+          "type": "integer",
+          "description": "Duración estimada de la sesión en minutos.",
+          "minimum": 15,
+          "maximum": 180
+        },
+        "dinamicas": {
+          "type": "array",
+          "description": "Solo para formato grupal. Dinámicas estructuradas que integren proactividad, creatividad, desafíos cognitivos, introspección/insight, reflexión y realismo.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nombre": {
+                "type": "string",
+                "description": "Nombre breve y profesional de la dinámica (p. ej. 'Rueda de creencias y conductas')."
+              },
+              "objetivo_clinico": {
+                "type": "string",
+                "description": "Meta terapéutica específica de la dinámica en relación con el objetivo de la sesión."
+              },
+              "descripcion": {
+                "type": "string",
+                "description": "Descripción breve de la dinámica y de su lógica terapéutica."
+              },
+              "instrucciones_pasos": {
+                "type": "array",
+                "description": "Pasos secuenciados para implementar la dinámica en sesión.",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "ejes_trabajados": {
+                "type": "array",
+                "description": "Ejes psicológicos principales presentes en la dinámica.",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "proactividad",
+                    "creatividad",
+                    "desafios_cognitivos",
+                    "introspeccion_insight",
+                    "reflexion",
+                    "realismo"
+                  ]
+                },
+                "minItems": 1
+              },
+              "materiales_requeridos": {
+                "type": "array",
+                "description": "Materiales necesarios (si aplica): pizarra, hojas, tarjetas, etc.",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tiempo_estimado_minutos": {
+                "type": "integer",
+                "description": "Tiempo estimado que ocupará la dinámica dentro de la sesión.",
+                "minimum": 5,
+                "maximum": 120
+              },
+              "consideraciones_clinicas": {
+                "type": "string",
+                "description": "Advertencias o ajustes según nivel de gravedad, riesgo, cohesión grupal o características culturales."
+              }
+            },
+            "required": [
+              "nombre",
+              "objetivo_clinico",
+              "descripcion",
+              "instrucciones_pasos",
+              "ejes_trabajados",
+              "tiempo_estimado_minutos"
+            ]
+          }
+        }
+      },
+      "required": [
+        "objetivo_sesion",
+        "enfoque_terapeutico"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "formato": {
+                "const": "Grupal"
+              }
+            }
+          },
+          "then": {
+            "required": ["dinamicas"]
+          }
+        }
+      ]
+    }
+  }
